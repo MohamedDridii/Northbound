@@ -1,0 +1,8 @@
+{% extends 'web/base.html' %}{% load static %}
+{% block title %}Dashboards{% endblock %}
+{% block body %} class="night"{% endblock %}
+{% block main %}<div class="top s" style="background-image:url({% static 'web/img/d2.jpg' %})"><div class="w"><h1>Dashboards</h1><p>Interactive Power BI reports, one for each decision-maker.</p></div></div><div class="w reports"><div class="seg" role="group" aria-label="Dashboard"><button data-p="d1a0b7c4e2f9a3b51c01" data-id="commissioner">Commissioner</button><button data-p="d2a0b7c4e2f9a3b51c03" data-id="pricing">Pricing</button><button data-p="d3a0b7c4e2f9a3b51c05" data-id="compliance">Compliance</button></div><div class="pbi"><iframe lang="fr" allowfullscreen></iframe></div></div>{% endblock %}
+{% block scripts %}<script>
+const f=document.querySelector('.pbi iframe'),bs=[...document.querySelectorAll('.seg button')],R='https://app.powerbi.com/reportEmbed?reportId=c6aa509c-9fe7-4b1d-a4ea-99266b4dc77a&autoAuth=true&ctid=604f1a96-cbe8-43f8-abbf-f8eaf5d85730&navContentPaneEnabled=false&filterPaneEnabled=false&pageName=';
+const show=b=>{bs.forEach(x=>x.setAttribute('aria-pressed',x==b));f.title=b.textContent+' dashboard, Power BI';f.contentWindow.location.replace(R+b.dataset.p)};
+bs.forEach(b=>b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.id);show(b)});const pick=()=>show(bs.find(b=>'#'+b.dataset.id==location.hash)||bs[0]);onhashchange=pick;pick()</script>{% endblock %}
