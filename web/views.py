@@ -6,6 +6,7 @@ from django.views.decorators.http import require_GET
 
 from ml import demand
 from ml import price
+from ml import shared_rides
 
 
 def number(q, key):
@@ -20,6 +21,7 @@ def number(q, key):
 MODELS = {
     'demand': lambda q: demand.answer(q['service']),
     'price': lambda q: price.answer(q['operator'], int(q['from']), q['day'], number(q, 'temperature'), number(q, 'rain')),
+    'shared': lambda q: shared_rides.answer(int(q['from']), q['day']),
 }
 
 
