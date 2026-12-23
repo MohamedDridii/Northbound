@@ -25,7 +25,7 @@ Tests: `.venv/bin/python manage.py test`
 |---|---|---|
 | Ride demand | LightGBM, `ml/demand.py` | `/api/demand` |
 | Ride price | XGBoost, `ml/price.py` | `/api/price` |
-| Shared rides | XGBoost, `ml/shared_rides.py` | `/api/shared` |
+| Shared rides | XGBoost, `ml/shared_rides.py` | `/api/shared`, `/api/shared-factors` |
 | Waiting time | Decision tree, `ml/wait.py` | `/api/wait` |
 
 `price_prediction.py` and `shared_prediction.py` prepare the inputs exactly as in training. Do not change them without retraining.
