@@ -1,0 +1,28 @@
+/* six objectives: a plain list, and one map of the real taxi zones that answers each */
+.six3{position:relative;color:#fff;background:var(--night)}
+.six3 .hold{min-height:100svh;padding:110px 0 50px;display:flex}
+.six3.live{height:calc(100svh + 270vh)}.six3.live .hold{position:sticky;top:0;height:100svh;min-height:0}
+.six3 .hold>.w{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:clamp(24px,5vw,100px);width:100%;margin-block:0}
+.six3 .text{display:flex;flex-direction:column;min-height:0}
+.six3 h2{font-size:clamp(36px,3.5vw,60px);letter-spacing:-.05em}
+.six3 ol{list-style:none;padding:0;margin:clamp(24px,6.5vh,76px) 0 0}
+.six3 li{border-top:1px solid rgba(255,255,255,.17)}.six3 li:last-child{border-bottom:1px solid rgba(255,255,255,.17)}
+.six3 h3{letter-spacing:-.035em}
+.six3 h3 button{display:flex;align-items:baseline;gap:0;width:100%;min-height:48px;padding:clamp(7px,1.15vh,13px) 0;text-align:left;font-size:clamp(23px,min(2.5vw,4.6vh),44px);letter-spacing:inherit;color:rgba(255,255,255,.72);transition:color .25s}
+.six3 h3 button span{flex:0 0 2.1em;font-size:.56em;letter-spacing:0;color:rgba(255,255,255,.62);font-variant-numeric:tabular-nums}
+.six3 h3 button:hover,.six3 .on h3 button{color:#fff}.six3 button:focus-visible,.six3 a:focus-visible{outline-color:#fff}
+.six3 .more{padding-left:calc(clamp(23px,min(2.5vw,4.6vh),44px)*1.176);display:grid;grid-template-rows:1fr}
+.six3 .more>div{overflow:hidden;min-height:0}
+.six3.live .more{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}.six3.live .on .more{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.six3 .more p{font-size:clamp(16px,1.12vw,18px);line-height:1.5;color:rgba(255,255,255,.8);max-width:31em}.six3 .more .q{font-size:clamp(18px,1.35vw,22px);color:#fff;font-weight:500;margin-bottom:3px}
+.six3 .more a{display:inline-block;margin:10px 0 16px;padding:6px 0;font-weight:500;text-underline-offset:6px;text-decoration-thickness:1.5px}.six3 .more a:hover{text-decoration-thickness:3px}.six3 .more p:last-child{margin-bottom:18px}
+.six3 figure{position:relative;margin:0;min-height:0}.six3:not(.live) figure{display:none}
+.six3 .zones{position:absolute;inset:0;width:100%;height:100%;overflow:visible;will-change:transform}
+.six3 .zones path{fill:#18203a;stroke:var(--night);stroke-width:.9;transition:fill .55s var(--w,0s)}.six3 .zones.quick path{transition:fill .28s}.six3 .zones path.at{stroke:#fff;stroke-width:1.6}
+.six3 figcaption{position:absolute;left:0;top:0;max-width:19em;font-size:17px;line-height:1.4;pointer-events:none}
+.six3 figcaption b{display:block;font-weight:500;font-size:clamp(20px,1.6vw,26px);letter-spacing:-.025em;line-height:1.25;text-wrap:balance}
+.six3 .key{margin-top:14px;font-size:16px}.six3 .key i{width:130px;background:linear-gradient(90deg,#2b4f92,#a34f83,#ff994d)}.six3 .key[hidden]{display:none}
+.six3 .tip{position:absolute;left:0;top:0;padding:8px 13px;border-radius:8px;background:#fff;color:var(--ink);font-size:16px;line-height:1.35;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}.six3 .tip b{display:block;font-weight:600}
+@media(max-width:860px){.six3.live{height:calc(100svh + 240vh)}.six3 .hold{padding:66px 0 14px}.six3 .hold>.w{display:flex;flex-direction:column;gap:8px}.six3 figure{order:-1;flex:none;height:calc(100svh - 535px);min-height:210px}.six3 ol{margin-top:0}.six3 h2{font-size:30px;margin-bottom:10px}.six3 h3 button{font-size:21px;min-height:44px;padding:5px 0}.six3 figcaption{font-size:15px;max-width:11em}.six3 figcaption b{font-size:17px}.six3 .key{font-size:14px;margin-top:8px;gap:8px}.six3 .key i{width:56px}.six3 .more a{margin:4px 0 8px}.six3 .more p{font-size:16px;line-height:1.4}.six3 .more{padding-left:25px}.six3 .tip{display:none}}
+@media(max-height:760px) and (min-width:861px){.six3 .hold{padding:88px 0 20px}.six3 h2{font-size:34px}.six3 h3 button{font-size:22px;min-height:44px;padding:4px 0}}
+@media(prefers-reduced-motion:reduce){.six3 .zones path,.six3.live .more,.six3.live .on .more{transition:none}}

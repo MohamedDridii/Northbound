@@ -1,0 +1,81 @@
+/* The two layers share a crop. Only the title moves between them. */
+.end2 {
+  position: relative;
+  isolation: isolate;
+  container-type: size;
+  overflow: hidden;
+  height: clamp(max(640px, 46vw), 92svh, max(740px, 63vw));
+  background: #e8bda6;
+  color: var(--night);
+  text-align: center;
+}
+.end2 .sunset, .end2::before {
+  position: absolute;
+  top: 0;
+  left: 63.1%;
+  transform: translateX(-63.1%);
+  width: max(100%, 176cqh);
+  height: 100%;
+  background: url(img/henge.jpg) center/100% 100% no-repeat;
+  pointer-events: none;
+}
+.end2::before {
+  content: "";
+  z-index: 1;
+  /* Outline of the towers in henge.jpg, in image coordinates. */
+  clip-path: polygon(0 39%, 2.4% 39%, 2.4% 38.9%, 4.1% 38.9%, 4.1% 39.8%, 7.8% 39.8%, 7.8% 42%,
+    24.3% 42%, 24.3% 40%, 24.7% 39.4%, 24.7% 35.8%, 27% 35.6%, 28% 35.9%, 28% 39.5%, 28.5% 40.2%, 28.5% 44%,
+    38.7% 44%, 38.7% 38%, 40.1% 37.3%, 40.1% 34.5%, 40.9% 34.3%, 40.9% 29.4%, 42.4% 29.4%, 42.8% 28.9%, 43.5% 29.2%, 44.6% 29%, 45% 29.4%, 45% 33.4%, 45.6% 34.3%, 45.6% 40%, 47.5% 40%,
+    47.5% 44%, 57.9% 44%, 57.9% 38.7%, 59.1% 38.5%, 59.1% 37.5%, 60.7% 37.5%, 60.8% 32.4%, 61.6% 32.4%, 61.6% 29.4%, 61.8% 29%, 61.8% 25.6%, 62% 25.2%, 62% 23.4%, 62.3% 22.8%, 62.3% 21.1%, 62.6% 20.9%, 62.6% 19.6%, 62.8% 19.3%, 62.8% 16.2%, 63% 15.7%, 63% 11.1%, 63.15% 8%, 63.25% 15.5%, 63.5% 16%, 63.5% 19.5%, 63.7% 19.9%, 63.7% 21.2%, 64% 21.2%, 64% 23.3%, 64.3% 23.5%, 64.3% 25.2%, 64.55% 25.7%, 64.55% 38%,
+    65% 36.6%, 68.7% 36.1%, 68.7% 44%, 79% 44%, 79% 38.2%, 81.6% 38.2%, 81.6% 41%, 100% 38%, 100% 100%, 0 100%);
+}
+.end2::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(transparent 46%, rgba(11,16,34,.47) 68%, rgba(11,16,34,.87) 94%, var(--night));
+}
+.end2 h2 {
+  padding-top: 3.2cqh;
+  font-size: min(6.8cqh, 7vw);
+  letter-spacing: -.048em;
+  font-weight: 450;
+}
+.end2 h2 span:first-child { position: relative; z-index: 2 }
+.end2 strong {
+  display: block;
+  position: relative;
+  left: calc(13.1% - .54em);
+  white-space: nowrap;
+  font-size: min(20vw, 28.6cqh);
+  line-height: .95;
+  letter-spacing: -.075em;
+  font-weight: 600;
+}
+.end2 h2 span:last-child, .end2 .acts {
+  position: absolute;
+  z-index: 3;
+  inset-inline: 16px;
+  bottom: calc(10cqh + 82px);
+  color: white;
+}
+.end2 .acts { justify-content: center; bottom: 10cqh }
+.end2 .btn.alt { background: #f8f5f2; color: var(--ink) }
+.end2 .btn.alt:hover { background: #e3e7ff }
+.end2 .btn:focus-visible { outline-color: white }
+@media (max-width: 960px) {
+  .end2 { height: clamp(max(660px, 78vw), 92svh, 820px) }
+  .end2 .sunset, .end2::before { left: 50% }
+  .end2 h2 { padding-top: 2.7cqh; font-size: min(6cqh, 9vw) }
+  .end2 strong { left: 0; font-size: 20.5vw; margin-top: 4.5cqh; word-spacing: .33em }
+}
+@media (max-width: 660px) {
+  .end2 .acts { bottom: 7cqh; flex-direction: column; align-items: center }
+  .end2 .btn { justify-content: center; width: min(260px, 100%) }
+  .end2 h2 span:last-child { bottom: calc(7cqh + 140px) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .end2 .btn:active { transform: none }
+}
