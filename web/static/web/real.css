@@ -23,7 +23,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}:focus
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:#fff;color:var(--ink);padding:10px 16px;z-index:50}
 .w{max-width:1480px;margin:auto;padding-inline:clamp(20px,3.6vw,60px)}
 header{position:absolute;inset:0 0 auto;z-index:10;color:#fff}header .w{display:flex;align-items:center;height:92px;gap:36px}
-.logo{margin-right:auto;display:flex;align-items:center;gap:12px;font-weight:600;font-size:20px;letter-spacing:-.02em;text-decoration:none}.logo svg{width:28px;height:28px}
+.logo{margin-right:auto;display:flex;align-items:center;gap:13px;font-weight:600;font-size:21px;letter-spacing:-.025em;text-decoration:none}.logo svg{width:26px;height:28px}
 nav{display:flex;gap:32px}nav a{text-decoration:none;padding:12px 0;font-size:17px;font-weight:500}nav a:hover,nav a[aria-current]{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}
 .btn{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:999px;background:var(--taxi);color:var(--ink);font-weight:600;text-decoration:none;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s}.btn:hover{background:#ffc84d}.btn:active{transform:scale(.97)}
 .btn.alt{background:rgba(40,42,74,.72);color:#fff}.btn.alt:hover{background:rgba(70,72,112,.85)}.acts{display:flex;flex-wrap:wrap;gap:12px}

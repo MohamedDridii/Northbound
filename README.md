@@ -1,4 +1,4 @@
-# plateforme_nyc
+# Northbound
 
 New York's taxi, Uber and Lyft rides: a 3D city, three Power BI dashboards and trained models anyone can question.
 
