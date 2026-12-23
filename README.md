@@ -17,7 +17,7 @@ Tests: `.venv/bin/python manage.py test`
 ## Where things are
 
 - `web/templates/web/`: one file per page; `base.html` holds the menu.
-- `web/static/web/`: styles, scripts, images and the 3D city.
+- `web/static/web/`: styles, scripts and images. `film/` holds the films of the 3D city, `wide` for screens and `tall` for phones; `films.js` plays them with the scroll.
 - `web/views.py`: sends each page's question to its model.
 - `ml/`: the trained models, with the files they need.
 
