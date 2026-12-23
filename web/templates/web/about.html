@@ -10,7 +10,6 @@
 <article><h2>Models look ahead</h2><p>Pick a place and a time, then ask how many rides will start there, what one will cost, whether it will be shared, or if the wait will pass ten minutes.</p><a class="btn" href="{% url 'objectives' %}">Try the models</a></article>
 </div></section>
 <section class="ab-real"><div class="w"><h2>The city you see is real</h2><p>Its buildings come from New York's own 3D model. Drag across the picture to go from day to night.</p></div>
-<div class="wipe"><img loading="lazy" src="{% static 'web/img/city-day.jpg' %}" alt="Midtown Manhattan by day"><img loading="lazy" src="{% static 'web/img/city-night.jpg' %}" alt="The same view at night"><input type="range" min="0" max="100" value="50" aria-label="Day to night"><i></i></div>
-<dl class="w ab-src"><div><dt>Rides</dt><dd>Trip records of the New York City Taxi and Limousine Commission, 2024 and 2025.</dd></div><div><dt>Buildings</dt><dd>The City of New York's 3D building model. A few recent towers are simplified.</dd></div><div><dt>Streets, roofs and parks</dt><dd>The city's aerial photographs. Facades, light and traffic are simulated.</dd></div><div><dt>New Jersey</dt><dd>Building outlines published by Microsoft, with estimated heights.</dd></div></dl></section>
+<div class="wipe"><img loading="lazy" src="{% static 'web/img/city-day.jpg' %}" alt="Midtown Manhattan by day"><img loading="lazy" src="{% static 'web/img/city-night.jpg' %}" alt="The same view at night"><input type="range" min="0" max="100" value="50" aria-label="Day to night"><i></i></div></section>
 </div>{% endblock %}
 {% block scripts %}<script type="module" src="{% static 'web/about.js' %}"></script>{% endblock %}

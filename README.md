@@ -35,3 +35,9 @@ Ride demand forecasts the week after its last known rides. To move it forward, r
 ## Before putting it online
 
 Set `DJANGO_DEBUG=0`, `DJANGO_SECRET_KEY` and `DJANGO_ALLOWED_HOSTS`, then run `manage.py collectstatic`.
+
+## Credits
+
+- Trips: New York City Taxi and Limousine Commission trip records, 2024 and 2025.
+- Buildings, streets, roofs and parks: the City of New York's 3D building model and aerial photographs. A few recent towers are simplified; facades, light and traffic are simulated.
+- New Jersey: Microsoft building footprints, with estimated heights.
