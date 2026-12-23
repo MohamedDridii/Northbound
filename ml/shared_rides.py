@@ -7,6 +7,16 @@ import xgboost as xgb
 
 from . import shared_prediction as hers
 
+# her groups of variables (FACTEURS), in English
+NAMES = {
+    'Historique de partage de ce trajet': 'How often this trip is shared',
+    'Distance estimée': 'Distance',
+    'Heure': 'Hour',
+    'Jour': 'Day and holidays',
+    'Demande habituelle dans la zone': 'Usual demand',
+    'Arrondissements et types de zone': 'Boroughs and zone types',
+}
+
 
 @lru_cache(256)
 def answer(pickup, day):
@@ -31,5 +41,18 @@ def answer(pickup, day):
     # one decimal, and never rounded across the 50 % line where the answer changes
     pct = np.round(p * 100, 1)
     pct = np.where(p >= meta['seuil'], np.maximum(pct, 50), np.minimum(pct, 49.9)).reshape(len(to), 24)
-    return {'chances': dict(zip(to, pct.tolist())), 'rare': [z for z, n in zip(to, pairs.trajets) if n < hers.MIN_TRAJETS]}
+    # measured on 2025 requests with the usual demand, the only one this page knows
+    return {'chances': dict(zip(to, pct.tolist())), 'rare': [z for z, n in zip(to, pairs.trajets) if n < hers.MIN_TRAJETS],
+            'score': meta['test_2025']['demande_habituelle']}
+
+
+@lru_cache(256)
+def factors(pickup, to, day):
+    """{factor: 24 hourly effects on the model's score, compared with its average} for one trip, strongest first; her Shapley values."""
+    t = hers.charger()
+    X = hers._variables(t, pickup, to, dt.date.fromisoformat(day), range(24))
+    effect = dict(zip(t['meta']['variables'], t['modele'].predict(X, pred_contribs=True).T))
+    groups = {NAMES[name]: sum(effect[v] for v in variables) for name, variables in hers.FACTEURS.items()}
+    ranked = sorted(groups.items(), key=lambda g: -np.abs(g[1]).max())
+    return {'factors': [[name, np.round(e.astype(float), 3).tolist()] for name, e in ranked]}
 
