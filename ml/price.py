@@ -7,6 +7,9 @@ from . import price_prediction as prediction
 
 DATA = Path(__file__).parent / 'price_data'
 OPERATORS = {'HV0003': 'Uber', 'HV0005': 'Lyft'}
+NAMES = {'Arbre de décision': 'Decision tree', 'Repère : prix moyen du trajet': 'Usual price of the trip',
+         'SVM RBF (20 000 courses)': 'SVM, RBF kernel', 'SVM linéaire': 'SVM, linear', 'Régression linéaire': 'Linear regression'}
+ROLES = {'Final': 'chosen', 'Baseline': 'baseline', 'Comparé': 'compared'}
 
 
 @lru_cache(None)
@@ -15,6 +18,20 @@ def errors():
     f = pd.read_csv(DATA / 'obj3_fait_courses.csv')
     g = f[f.mois >= '2025'].groupby(['bor_dep', 'operateur'])[['s_ae', 'n']].sum()
     return (g.s_ae / g.n).to_dict()
+
+
+@lru_cache(None)
+def score():
+    """How good the model is on 2025 rides, next to the usual price of the trip, and the nine algorithms compared."""
+    f = pd.read_csv(DATA / 'obj3_fait_courses.csv')
+    s = f[f.mois >= '2025'].sum(numeric_only=True)
+    spread = s.s_reel2 - s.s_reel ** 2 / s.n
+    models = pd.read_csv(DATA / 'obj3_modeles.csv').sort_values('mae_val')
+    return {'rides': int(s.n),
+            'error': [round(s.s_ae / s.n, 2), round(s.s_ae_rep / s.n, 2)],
+            'within5': [round(s.n_5 / s.n, 3), round(s.n_5_rep / s.n, 3)],
+            'r2': [round(1 - s.s_se / spread, 3), round(1 - s.s_se_rep / spread, 3)],
+            'models': [[NAMES.get(m.modele, m.modele), m.mae_val, ROLES[m.role]] for m in models.itertuples()]}
 
 
 @lru_cache(256)
@@ -35,4 +52,4 @@ def answer(operator, pickup, day, temperature=None, rain=None):
     seen = trips.loc[pickup] if pickup in trips.index.get_level_values(0) else trips.iloc[:0].droplevel(0)
     err = errors().get((places.arrondissement[pickup], OPERATORS[operator]))
     return {'prices': dict(zip(map(int, to), p.tolist())), 'usual': {int(z): [round(r.moyenne, 2), int(r.nb)] for z, r in seen.iterrows()},
-            'error': err and round(err, 2), 'weather': [temperature, rain]}
+            'error': err and round(err, 2), 'weather': [temperature, rain], 'score': score()}
