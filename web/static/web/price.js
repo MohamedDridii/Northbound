@@ -9,9 +9,17 @@ function draw(){
  say(usd(v),(e?`Give or take ${usd(e)}, the average error for ${op} pickups in ${boro.get(+a.value)}. `:'')+(u?`This trip averaged ${usd(u[0])} in 2024${u[1]<15?`, but only ${u[1]} ${u[1]==1?'ride was':'rides were'} seen, so the estimate is less sure`:''}.`:'This trip was never seen in 2024, so the estimate is less sure.'));
  const m=Math.max(...p,u?u[0]:0)*1.12,y=q=>m-q;svg.setAttribute('viewBox',`0 0 23 ${m}`);
  svg.innerHTML=[4,8,12,16,20].map(x=>`<line x1="${x}" x2="${x}" y1="0" y2="${m}"/>`).join('')+(u?`<path class="u_" d="M0 ${y(u[0])}H23"/>`:'')+`<path d="M${p.map((q,x)=>x+' '+y(q)).join('L')}"/><line class="c" x1="${i}" x2="${i}" y1="0" y2="${m}"/>`}
+// how good the model is: the same for every question, so it is drawn once
+let scored=0;
+function score(s){
+ if(scored++)return;const pc=v=>Math.round(v*100)+'%',m=Math.max(...s.models.map(x=>x[1]))*1.04;
+ $('tested').textContent=`Tested once on ${s.rides.toLocaleString('en-US')} rides from 2025 it had never seen.`;
+ $('mae').textContent=usd(s.error[0],2);$('mae_').textContent=`per ride. The usual price of the trip misses by ${usd(s.error[1],2)}.`;
+ $('in5').textContent=pc(s.within5[0]);$('in5_').textContent=`of rides were estimated within $5, against ${pc(s.within5[1])} with the usual price.`;
+ $('algos').innerHTML=s.models.map(([n,e,r])=>`<li class="${r}"><span>${n}</span><i aria-hidden="true"><b style="width:${e/m*100}%"></b></i><var>${usd(e,2)}</var></li>`).join('')}
 async function load(){
  if(!d.checkValidity()||!temp.checkValidity()||!rain.checkValidity())return say('–',!d.checkValidity()?'Choose a day between 2024 and 2027.':'Choose a temperature from -30 to 45 °C and rain from 0 to 50 mm/h.');
- const r=await ask(`/api/price?operator=${o.value}&from=${a.value}&day=${d.value}&temperature=${temp.value}&rain=${rain.value}`);if(!r)return;D=r;
+ const r=await ask(`/api/price?operator=${o.value}&from=${a.value}&day=${d.value}&temperature=${temp.value}&rain=${rain.value}`);if(!r)return;D=r;score(r.score);
  if(!temp.value)temp.value=r.weather[0];if(!rain.value)rain.value=r.weather[1];
  const s=Object.values(r.prices).flat().sort((x,y)=>x-y);low=s[Math.floor(s.length*.03)];top_=s[Math.floor(s.length*.95)];$('lo').textContent=usd(low)+' or less';$('hi').textContent=usd(top_)+' or more';draw()}
 for(const x of[o,a,d,temp,rain])x.onchange=load;b.onchange=h.onchange=draw;t.oninput=()=>{h.value=t.value;draw()};load();
