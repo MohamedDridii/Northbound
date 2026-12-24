@@ -15,6 +15,14 @@ class Price(SimpleTestCase):
         f = f[f.mois >= '2025']
         self.assertEqual(round(f.s_ae.sum() / f.n.sum(), 2), 7.15)
 
+    def test_score_as_in_the_notebook(self):
+        s = self.client.get('/api/price', ASK).json()['score']
+        self.assertEqual(s['rides'], 239999)
+        self.assertEqual(s['error'], [7.15, 7.93])
+        self.assertEqual(s['r2'], [0.649, 0.607])
+        self.assertEqual(s['models'][0], ['XGBoost', 7.28, 'chosen'])
+        self.assertEqual(len(s['models']), 10)
+
     def test_bad_question(self):
         for change in ({'operator': 'X'}, {'from': 999}, {'from': 'a'}, {'day': 'soon'}, {'rain': 'nan'}):
             self.assertEqual(self.client.get('/api/price', ASK | change).status_code, 400, change)

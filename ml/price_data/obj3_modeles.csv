@@ -1,0 +1,11 @@
+modele,famille,mae_val,rmse_val,r2_val,mae_test,rmse_test,r2_test,temps_s,role,metrique_validation,metrique_test
+XGBoost,Boosting,7.28,14.51,0.632,7.15,14.13,0.649,22.3,Final,7.28,7.15
+Gradient Boosting,Boosting,7.34,14.67,0.624,,,,30.0,Comparé,7.34,
+Random Forest,Bagging,7.42,14.19,0.648,,,,61.8,Comparé,7.42,
+Arbre de décision,Arbre,7.81,14.66,0.625,,,,1.9,Comparé,7.81,
+Repère : prix moyen du trajet,Repère,7.99,15.22,0.595,7.93,14.95,0.607,0.0,Baseline,7.99,7.93
+SVM RBF (20 000 courses),Marge max.,8.05,15.47,0.582,,,,104.9,Comparé,8.05,
+KNN (k=20),Voisins,8.38,14.97,0.609,,,,89.8,Comparé,8.38,
+SVM linéaire,Marge max.,8.72,16.19,0.542,,,,43.7,Comparé,8.72,
+Régression linéaire,Linéaire,8.93,15.66,0.571,,,,0.1,Comparé,8.93,
+Ridge,Linéaire,8.93,15.66,0.571,,,,0.1,Comparé,8.93,
