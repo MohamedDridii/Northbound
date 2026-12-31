@@ -99,3 +99,5 @@ nav a{position:relative}nav a:focus-visible,.back:focus-visible,.pager a:focus-v
 .reports{padding-block:32px 90px}.pbi{display:block;padding:0;min-height:0;overflow:hidden;background:var(--night);border-radius:14px;aspect-ratio:1.698}.pbi iframe{display:block;border:0;width:104.7%;aspect-ratio:16/9;margin-left:-4.7%}
 @media(max-width:760px){.pbi{overflow-x:auto;aspect-ratio:auto}.pbi iframe{width:900px;margin-left:-42px}}
 .night{background:var(--night)}.night .top.s{min-height:0;height:auto;padding:130px 0 34px}.night .seg button{background:rgba(255,255,255,.1);color:#fff}.night .seg button:hover{background:rgba(255,255,255,.2)}.night .seg button[aria-pressed=true]{background:#fff;color:var(--ink)}.night :focus-visible{outline-color:#fff}
+/* title lines while they rise: room for the tails of g and y */
+.ln-mask{padding-bottom:.2em;margin-bottom:-.2em}
