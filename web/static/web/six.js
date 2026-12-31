@@ -8,7 +8,7 @@ const rank=o=>{const s=Object.values(o).sort((a,b)=>a-b);return v=>s.findIndex(x
 let cur=-1,h=18,over=null,timer;
 const VIEW=[
  {cap:()=>`Rides starting in each zone at ${hour(h)}`,key:['Few','Many'],t:z=>V.demand[z]?V.demand[z][h]/99:null,say:z=>V.demand[z]?`Busier than ${Math.min(99,V.demand[z][h])}% of zones at ${hour(h)}`:'No data'},
- {cap:()=>'The map will appear here with the results'},
+ {cap:()=>'Uber and Lyft rides that ended with a tip',key:['5%','30%'],t:z=>V.tips[z]==null?null:cl((V.tips[z]-.05)/.25),say:z=>V.tips[z]==null?'No data':`${pct(V.tips[z])} ended with a tip`},
  {cap:()=>'Estimated price of a ride, by pickup zone',key:['$18','$33'],t:z=>V.price[z]==null?null:cl((V.price[z]-17.6)/15.6),say:z=>V.price[z]==null?'No data':`$${V.price[z].toFixed(2)} estimated on average`},
  {cap:()=>'Shared-ride requests that found a second rider',key:['22%','71%'],t:z=>V.share[z]==null?null:cl((V.share[z]-.22)/.49),say:z=>V.share[z]==null?'No data':`${pct(V.share[z])} found a second rider`},
  {cap:()=>'Where the model expects longer waits',key:['Less','More'],t:z=>V.wait[z]==null?null:waitRank(V.wait[z]),say:z=>V.wait[z]==null?'No data':`Longer waits expected than in ${Math.round(waitRank(V.wait[z])*100)}% of zones`},

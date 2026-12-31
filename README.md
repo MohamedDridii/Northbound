@@ -24,6 +24,7 @@ Tests: `.venv/bin/python manage.py test`
 | Page | Model | Address |
 |---|---|---|
 | Ride demand | LightGBM, `ml/demand.py` | `/api/demand` |
+| Tips | Gradient boosting (results only), `ml/tips.py` | `/api/tips` |
 | Ride price | XGBoost, `ml/price.py` | `/api/price` |
 | Shared rides | XGBoost, `ml/shared_rides.py` | `/api/shared`, `/api/shared-factors` |
 | Waiting time | Decision tree, `ml/wait.py` | `/api/wait` |

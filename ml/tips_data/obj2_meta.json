@@ -1,0 +1,21 @@
+{
+  "numero": 2,
+  "membre": "Rayen",
+  "titre": "Le passager laissera-t-il un pourboire ?",
+  "question": "Prédire, à la fin d'une course VTC (Uber, Lyft), si le passager laissera un pourboire",
+  "decideur": "D2",
+  "type": "classification",
+  "modele_final": "Gradient Boosting, seuil 0,494",
+  "metrique": "F1",
+  "valeur_test": 0.366,
+  "baseline": 0.19,
+  "objectif_atteint": true,
+  "seuil": 0.4937,
+  "roc_auc_test": 0.6582,
+  "limites": [
+    "Échantillon de 1 % des courses HV0003 et HV0005",
+    "ROC-AUC modeste (0,66) : le pourboire dépend surtout du passager",
+    "Beaucoup de fausses alertes : précision 0,25 au seuil retenu",
+    "Durée et prix ne sont connus qu'à la fin de la course"
+  ]
+}

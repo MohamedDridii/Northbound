@@ -25,3 +25,5 @@
 .why .al li{grid-template-columns:14em minmax(0,1fr) 4.2em}.why .al i{background:rgba(255,255,255,.07)}.why .al b{left:0}.why .al .compared b,.lg .o{background:rgba(255,255,255,.4)}.why .al .baseline b{background:#7584b0}.why .al .chosen span{font-weight:500}.why .al var{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
 .why .lim{margin-top:28px;min-height:0}
 @media(max-width:860px){.why .al li{grid-template-columns:1fr 4.2em}.why .al i{grid-column:1/-1;grid-row:2}}
+.hund rect{cursor:default;fill:#1d2745}.hund .y{fill:#ff9d52}.hund .miss{fill:none;stroke:#ff9d52;stroke-width:1.3}.hund .wrong{fill:#7584b0}.lg.sq{flex-wrap:wrap;margin-top:18px}.lg.sq i{width:14px;height:14px;border-radius:3px;vertical-align:-1px}.lg.sq .p{background:#7584b0}.lg.sq .miss{background:none;box-shadow:inset 0 0 0 2px #ff9d52}.per{margin:14px 0 0;max-width:30em;min-height:2.9em;font-size:17px;line-height:1.45;color:rgba(255,255,255,.85)}
+.ends{display:flex;justify-content:space-between;font-size:16px;color:rgba(255,255,255,.75)}.why .wk+.lim{margin:18px 0 8px;color:#fff}
