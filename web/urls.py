@@ -3,7 +3,7 @@ from django.views.generic import TemplateView
 
 from . import views
 
-PAGES = ['objectives', 'dashboards', 'about', 'ride-demand', 'tips', 'ride-price', 'shared-rides', 'waiting-time']
+PAGES = ['objectives', 'dashboards', 'about', 'ride-demand', 'tips', 'ride-price', 'shared-rides', 'waiting-time', 'taxi-share']
 
 MENU = ['home', 'dashboards', 'about']  # every other page belongs to Objectives
 

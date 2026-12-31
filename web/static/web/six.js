@@ -12,7 +12,7 @@ const VIEW=[
  {cap:()=>'Estimated price of a ride, by pickup zone',key:['$18','$33'],t:z=>V.price[z]==null?null:cl((V.price[z]-17.6)/15.6),say:z=>V.price[z]==null?'No data':`$${V.price[z].toFixed(2)} estimated on average`},
  {cap:()=>'Shared-ride requests that found a second rider',key:['22%','71%'],t:z=>V.share[z]==null?null:cl((V.share[z]-.22)/.49),say:z=>V.share[z]==null?'No data':`${pct(V.share[z])} found a second rider`},
  {cap:()=>'Where the model expects longer waits',key:['Less','More'],t:z=>V.wait[z]==null?null:waitRank(V.wait[z]),say:z=>V.wait[z]==null?'No data':`Longer waits expected than in ${Math.round(waitRank(V.wait[z])*100)}% of zones`},
- {cap:()=>''}];
+ {cap:()=>'Taxi share of the sampled rides, in March 2025',key:['0%','100%'],t:z=>V.taxi[z]??null,say:z=>V.taxi[z]==null?'No data':`${pct(V.taxi[z])} taxis`}];
 const [bx,by,bw,bh]=M.box;svg.setAttribute('viewBox',`${bx-4} ${by-4} ${bw+8} ${bh+8}`);
 svg.innerHTML=M.zones.map(([,,,x,y,d])=>`<path d="${d}" style="--w:${(Math.hypot(x-430,y-270)/900).toFixed(2)}s"/>`).join('');
 const paths=[...svg.children];
